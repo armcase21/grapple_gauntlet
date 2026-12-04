@@ -4,13 +4,11 @@ extends Node
 
 @export var mass_value := 1.0
 
-
 func _ready() -> void:
 	var rb := get_parent() as RigidBody2D
 	if rb:
 		rb.mass = mass_value
-
-
+		
 ## called once when something pulls on this object. velocity changes by impulse / mass.
 func apply_impulse(impulse: Vector2) -> void:
 	var parent := get_parent()

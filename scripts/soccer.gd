@@ -1,15 +1,12 @@
 class_name SoccerMode
 extends Node
-## Rules for the sports mode. Finds the Goals and Players among its siblings and the ball
-## through the "ball" group, assigns teams, handles scoring and resets, and builds its own HUD.
-## State worth syncing over the network: `scores`, `winner`, `pause_left`, each player's `team`.
 
 signal goal_scored(team: int)
 signal match_won(team: int)
 
 @export var win_score := 5
-## true: pulling the ball into YOUR OWN goal scores (fits a pull-only game).
-## false: normal soccer, where the ball must go into the other team's goal.
+## true: pulling the ball into YOUR OWN goal scores 
+## false: normal soccer, ball must go into the other goal
 @export var score_in_own_goal := false
 @export var goal_pause := 1.5  # seconds between a goal and the reset
 
@@ -19,7 +16,7 @@ var goals: Array[Goal] = []
 var players: Array[Player] = []
 var ball: RigidBody2D
 var ball_start := Vector2.ZERO
-var player_starts: Dictionary = {}  # Player -> start position
+var player_starts: Dictionary = {}  # player -> start position
 var scores := [0, 0]
 var winner := -1
 var message := ""
@@ -34,12 +31,12 @@ func _ready() -> void:
 		elif child is Player:
 			players.append(child as Player)
 	ball = get_tree().get_first_node_in_group("ball") as RigidBody2D
-
+	
 	if goals.size() < 2 or ball == null:
 		push_error("SoccerMode needs two Goal nodes beside it and a ball in the 'ball' group.")
 		set_physics_process(false)
 		return
-
+		
 	ball_start = ball.global_position
 	for i in players.size():
 		var p := players[i]
@@ -48,11 +45,11 @@ func _ready() -> void:
 		player_starts[p] = p.global_position
 	for g in goals:
 		g.ball_entered.connect(_on_ball_entered)
-
+		
 	_build_hud()
 	_update_hud()
-
-
+	
+	
 func _physics_process(delta: float) -> void:
 	if pause_left <= 0.0:
 		return
@@ -61,14 +58,13 @@ func _physics_process(delta: float) -> void:
 		message = ""
 		_reset_positions()
 		_update_hud()
-
-
+		
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key and key.pressed and not key.echo and key.keycode == KEY_R:
 		restart()
-
-
+		
+		
 func restart() -> void:
 	scores = [0, 0]
 	winner = -1
@@ -76,8 +72,8 @@ func restart() -> void:
 	pause_left = 0.0
 	_reset_positions()
 	_update_hud()
-
-
+	
+	
 func _on_ball_entered(goal: Goal) -> void:
 	if pause_left > 0.0 or winner != -1:
 		return
@@ -93,8 +89,8 @@ func _on_ball_entered(goal: Goal) -> void:
 		message = "GOAL for %s!" % TEAM_NAMES[scorer]
 		pause_left = goal_pause
 	_update_hud()
-
-
+	
+	
 func _reset_positions() -> void:
 	# Teleport the ball through the physics server so the engine doesn't fight the move.
 	var rid := ball.get_rid()
@@ -105,8 +101,8 @@ func _reset_positions() -> void:
 		p.global_position = player_starts[p]
 		p.velocity = Vector2.ZERO
 		p.grapple.release()
-
-
+		
+		
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -116,8 +112,8 @@ func _build_hud() -> void:
 	hud.add_theme_color_override("font_outline_color", Color.BLACK)
 	hud.add_theme_constant_override("outline_size", 6)
 	layer.add_child(hud)
-
-
+	
+	
 func _update_hud() -> void:
 	var lines: PackedStringArray = []
 	lines.append("SOCCER  (first to %d)" % win_score)

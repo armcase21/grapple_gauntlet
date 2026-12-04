@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b8ecsgcnxljxe" path="res://scenes/Player.tscn" id="1_u8cmh"]
 [ext_resource type="PackedScene" uid="uid://bwoxgm4sbqgxx" path="res://scenes/Ball.tscn" id="2_ayhjk"]
 [ext_resource type="PackedScene" uid="uid://dpd6wuab5yyq8" path="res://scenes/Crate.tscn" id="3_cyagc"]
+[ext_resource type="PackedScene" uid="uid://bduuc8a0ferbr" path="res://scenes/pause_menu.tscn" id="5_6q47c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qk1ca"]
 size = Vector2(1152, 100)
@@ -111,10 +112,10 @@ position = Vector2(500, 400)
 [node name="Dummy" parent="." unique_id=231311770 instance=ExtResource("1_u8cmh")]
 position = Vector2(900, 500)
 
-[node name="ColorRect" parent="Dummy" index="0" unique_id=318713057]
+[node name="ColorRect" parent="Dummy" index="1" unique_id=318713057]
 color = Color(0.560784, 0.145098, 0.113725, 1)
 
-[node name="PlayerInput" parent="Dummy" index="2" unique_id=1063636739]
+[node name="PlayerInput" parent="Dummy" index="3" unique_id=1063636739]
 enabled = false
 
 [node name="Crate" parent="." unique_id=587567448 instance=ExtResource("3_cyagc")]
@@ -128,5 +129,7 @@ offset_left = 300.0
 offset_top = 300.0
 offset_right = 340.0
 offset_bottom = 323.0
+
+[node name="PauseMenu" parent="." unique_id=1629391412 instance=ExtResource("5_6q47c")]
 
 [editable path="Dummy"]
