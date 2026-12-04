@@ -1,8 +1,8 @@
 class_name KingOfTheHill
 extends Node
 ## rules for the koth mode. scoring runs in _physics_process using delta, so a server can own it
-## everything worth syncing over the network lives in scores and winner.
-## finds the Hill and all Player nodes among its siblings, and builds its own HUD.
+## everything worth syncing over the network lives in scores and winner
+## finds the Hill and all Player nodes among its siblings, and builds its own HUD
 
 signal winner_declared(winner_name: String)
 
@@ -26,28 +26,26 @@ func _ready() -> void:
 			hill = child as Hill
 		elif child is Player:
 			players.append(child as Player)
-
+			
 	if hill == null:
 		push_error("KingOfTheHill: no Hill node found next to this node.")
 		set_physics_process(false)
 		return
-
+		
 	_build_hud()
 	reset()
-
-
+	
 func reset() -> void:
 	winner = ""
 	scores.clear()
 	for p in players:
 		scores[str(p.name)] = 0.0
 	_update_hud()
-
-
+	
 func _physics_process(delta: float) -> void:
 	if winner != "":
 		return
-
+		
 	var inside := hill.occupants
 	if inside.size() == 1:
 		var p_name := str(inside[0].name)
@@ -63,16 +61,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		status = "Empty"
 		hill.set_color(EMPTY_COLOR)
-
 	_update_hud()
-
-
+	
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key and key.pressed and not key.echo and key.keycode == KEY_R:
 		reset()
-
-
+		
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -82,8 +77,7 @@ func _build_hud() -> void:
 	hud.add_theme_color_override("font_outline_color", Color.BLACK)
 	hud.add_theme_constant_override("outline_size", 6)
 	layer.add_child(hud)
-
-
+	
 func _update_hud() -> void:
 	var lines: PackedStringArray = []
 	lines.append("KING OF THE HILL  (first to %d s)" % int(win_score))
@@ -93,3 +87,4 @@ func _update_hud() -> void:
 	if winner != "":
 		lines.append("%s WINS!  Press R to restart" % winner)
 	hud.text = "\n".join(lines)
+	

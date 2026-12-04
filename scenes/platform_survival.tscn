@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://q7vqfo5fj42c"]
+
+[ext_resource type="Script" uid="uid://dxonfc6fx2yga" path="res://scripts/platform_survival.gd" id="1_kq0sa"]
+[ext_resource type="PackedScene" uid="uid://b8ecsgcnxljxe" path="res://scenes/Player.tscn" id="3_kq0sa"]
+[ext_resource type="PackedScene" uid="uid://bduuc8a0ferbr" path="res://scenes/pause_menu.tscn" id="3_yd8du"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ia8v3"]
+size = Vector2(256, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7yib"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0mj2"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vl4v"]
+size = Vector2(96, 56)
+
+[node name="PlatformSurvival" type="Node2D" unique_id=847516600]
+script = ExtResource("1_kq0sa")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=597385013]
+
+[node name="Arena" type="Node2D" parent="." unique_id=140600237]
+
+[node name="MainPlatform" type="StaticBody2D" parent="Arena" unique_id=1755047884]
+position = Vector2(0, 208)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/MainPlatform" unique_id=406926764]
+shape = SubResource("RectangleShape2D_ia8v3")
+
+[node name="ColorRect" type="ColorRect" parent="Arena/MainPlatform" unique_id=734795705]
+offset_left = -128.0
+offset_top = -10.0
+offset_right = 128.0
+offset_bottom = 14.0
+
+[node name="LeftPlatform" type="StaticBody2D" parent="Arena" unique_id=751133007]
+position = Vector2(-432, 125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/LeftPlatform" unique_id=1004337859]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_n7yib")
+
+[node name="ColorRect" type="ColorRect" parent="Arena/LeftPlatform" unique_id=438559096]
+offset_left = -24.0
+offset_top = -10.0
+offset_right = 138.0
+offset_bottom = 11.0
+
+[node name="RightPlatform" type="StaticBody2D" parent="Arena" unique_id=597463108]
+position = Vector2(420, 125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/RightPlatform" unique_id=2020783685]
+position = Vector2(-58, 0)
+shape = SubResource("RectangleShape2D_u0mj2")
+
+[node name="ColorRect" type="ColorRect" parent="Arena/RightPlatform" unique_id=1609847059]
+offset_left = -138.0
+offset_top = -10.0
+offset_right = 22.0
+offset_bottom = 10.0
+metadata/_edit_use_anchors_ = true
+
+[node name="UpperPlatform" type="StaticBody2D" parent="Arena" unique_id=433181152]
+position = Vector2(-16, -104)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/UpperPlatform" unique_id=1383916989]
+position = Vector2(16, -18)
+shape = SubResource("RectangleShape2D_6vl4v")
+
+[node name="ColorRect" type="ColorRect" parent="Arena/UpperPlatform" unique_id=381943541]
+offset_left = -32.16368
+offset_top = -45.223175
+offset_right = 64.0
+offset_bottom = 10.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PauseMenu" parent="." unique_id=1757786047 instance=ExtResource("3_yd8du")]
+
+[node name="Player" parent="." unique_id=582828086 instance=ExtResource("3_kq0sa")]
+position = Vector2(-376, 88)
+
+[node name="Dummy" parent="." unique_id=1190097581 instance=ExtResource("3_kq0sa")]
+position = Vector2(366, 85)
+
+[node name="ColorRect" parent="Dummy" index="1" unique_id=318713057]
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerInput" parent="Dummy" index="3" unique_id=1063636739]
+enabled = false
+
+[editable path="Dummy"]

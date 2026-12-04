@@ -1,7 +1,6 @@
 class_name PlayerInput
 extends Node2D
 
-
 @export var enabled := true  # so we can turn off the dummy
 
 var move_axis := 0.0
@@ -10,7 +9,7 @@ var aim_target := Vector2.ZERO  # world-space aim position
 var fire_pressed := false       # true only on the tick the button went down
 var release_pressed := false
 var mode_pressed := false
-
+var dash_pressed := false
 
 func poll() -> void:
 	if not enabled:
@@ -22,11 +21,13 @@ func poll() -> void:
 	fire_pressed = Input.is_action_just_pressed("grapple_fire")
 	release_pressed = Input.is_action_just_pressed("grapple_release")
 	mode_pressed = Input.is_action_just_pressed("grapple_mode")
-
-
+	dash_pressed = Input.is_action_just_pressed("dash")
+	
+	
 func clear() -> void:
 	move_axis = 0.0
 	jump_pressed = false
 	fire_pressed = false
 	release_pressed = false
 	mode_pressed = false
+	dash_pressed = false

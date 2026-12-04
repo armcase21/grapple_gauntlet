@@ -5,12 +5,24 @@
 [ext_resource type="Script" uid="uid://dtf85wwg7ubpk" path="res://scripts/Grappleable.gd" id="3_tuyoq"]
 [ext_resource type="Script" uid="uid://c113y5ivwpeay" path="res://scripts/Grapple.gd" id="4_mdl7e"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ia8v3"]
+size = Vector2(27, 2)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
 size = Vector2(29, 45)
 
 [node name="Player" type="CharacterBody2D" unique_id=582828086]
 platform_on_leave = 2
 script = ExtResource("1_dqkch")
+dash_impact_transfer = 0.75
+
+[node name="OverheadDectector" type="Area2D" parent="." unique_id=178657074]
+collision_layer = 0
+collision_mask = 65535
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OverheadDectector" unique_id=1205822742]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_ia8v3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=318713057]
 offset_left = -16.0
@@ -20,7 +32,6 @@ offset_bottom = 24.0
 color = Color(0.484492, 0.685515, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1665720024]
-position = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_dqkch")
 
 [node name="PlayerInput" type="Node2D" parent="." unique_id=1063636739]

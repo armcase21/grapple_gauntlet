@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bduuc8a0ferbr"]
+
+[ext_resource type="Script" uid="uid://bgmvq7va83tc0" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1757786047]
+script = ExtResource("1_n87rw")
+
+[node name="Menu" type="Control" parent="." unique_id=1419531552]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Menu" unique_id=1294969631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3529412, 0.3529412, 0.3529412, 0.6901961)
+
+[node name="CenterContainer" type="CenterContainer" parent="Menu" unique_id=1790561800]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Menu/CenterContainer" unique_id=1372085403]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/CenterContainer/PanelContainer" unique_id=397559343]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=1289906101]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Paused"
+
+[node name="ResumeButton" type="Button" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=343990307]
+custom_minimum_size = Vector2(400, 60)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=175907698]
+custom_minimum_size = Vector2(400, 60)
+layout_mode = 2
+text = "Restart"
+
+[node name="MainMenuButton" type="Button" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=292396721]
+custom_minimum_size = Vector2(400, 60)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=1788441965]
+custom_minimum_size = Vector2(400, 60)
+layout_mode = 2
+text = "Quit"

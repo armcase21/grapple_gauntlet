@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b8ecsgcnxljxe" path="res://scenes/Player.tscn" id="2_py6qo"]
 [ext_resource type="Script" uid="uid://dj157wqku318u" path="res://scripts/hill.gd" id="3_vomtk"]
 [ext_resource type="Script" uid="uid://ckhbajqo3ydv6" path="res://scripts/kingofthehill.gd" id="4_py6qo"]
+[ext_resource type="PackedScene" uid="uid://bduuc8a0ferbr" path="res://scenes/pause_menu.tscn" id="5_py6qo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qk1ca"]
 size = Vector2(1152, 100)
@@ -120,10 +121,10 @@ position = Vector2(200, 500)
 [node name="Dummy" parent="." unique_id=231311770 instance=ExtResource("2_py6qo")]
 position = Vector2(900, 500)
 
-[node name="ColorRect" parent="Dummy" index="0" unique_id=318713057]
+[node name="ColorRect" parent="Dummy" index="1" unique_id=318713057]
 color = Color(0.560784, 0.145098, 0.113725, 1)
 
-[node name="PlayerInput" parent="Dummy" index="2" unique_id=1063636739]
+[node name="PlayerInput" parent="Dummy" index="3" unique_id=1063636739]
 enabled = false
 
 [node name="Label" type="Label" parent="." unique_id=568711836]
@@ -139,5 +140,7 @@ size = Vector2(230, 100)
 
 [node name="KingOfTheHill" type="Node" parent="." unique_id=683060535]
 script = ExtResource("4_py6qo")
+
+[node name="PauseMenu" parent="." unique_id=1757786047 instance=ExtResource("5_py6qo")]
 
 [editable path="Dummy"]
