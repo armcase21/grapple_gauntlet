@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://nvemj6k45lug"]
+
+[ext_resource type="Texture2D" uid="uid://c8mu1rbl7m1co" path="res://assets/sprites/0x72_16x16RobotTileset.v1.png" id="1_a0ga4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ia8v3"]
+size = Vector2(80, 7)
+
+[node name="Node2D" type="AnimatableBody2D" unique_id=704991259]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1938833646]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_a0ga4")
+region_enabled = true
+region_rect = Rect2(113, 120, 38, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803560758]
+position = Vector2(8, -1.5)
+shape = SubResource("RectangleShape2D_ia8v3")
+one_way_collision = true

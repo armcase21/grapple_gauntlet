@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bhw035e6756i4"]
+
+[ext_resource type="Script" uid="uid://bp1a28mikn0b3" path="res://scripts/match_end_menu.gd" id="1_p0doe"]
+
+[node name="MatchEndMenu" type="CanvasLayer" unique_id=1105873219]
+script = ExtResource("1_p0doe")
