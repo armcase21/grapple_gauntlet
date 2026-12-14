@@ -11,6 +11,42 @@
 [ext_resource type="AudioStream" uid="uid://cn07ldhkghvbl" path="res://assets/sounds/gamemode3.wav" id="9_lxk8u"]
 [ext_resource type="PackedScene" uid="uid://bhw035e6756i4" path="res://scenes/match_end_menu.tscn" id="10_rls01"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nndxw"]
+atlas = ExtResource("7_msa6l")
+region = Rect2(208, 115, 16, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2cnt"]
+atlas = ExtResource("7_msa6l")
+region = Rect2(224, 115, 16, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06ane"]
+atlas = ExtResource("7_msa6l")
+region = Rect2(240, 115, 16, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bh063"]
+atlas = ExtResource("7_msa6l")
+region = Rect2(256, 115, 16, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n7yib"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nndxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2cnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06ane")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bh063")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g7o51"]
 texture = ExtResource("7_msa6l")
 0:0/0 = 0
@@ -500,16 +536,28 @@ animations = [{
 script = ExtResource("1_d0vy8")
 
 [node name="Ball" parent="." unique_id=890487724 instance=ExtResource("2_d0vy8")]
+z_index = 2
 position = Vector2(543, 500)
 
 [node name="Player" parent="." unique_id=206385744 instance=ExtResource("2_vj1jn")]
+z_index = 2
 position = Vector2(200, 500)
 
 [node name="Dummy" parent="." unique_id=231311770 instance=ExtResource("2_vj1jn")]
+z_index = 2
 position = Vector2(900, 500)
 
 [node name="PlayerInput" parent="Dummy" index="2" unique_id=1063636739]
 enabled = false
+
+[node name="AnimatedSprite2D" parent="Dummy" index="5" unique_id=1933014395]
+visible = false
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Dummy" unique_id=1035790072]
+position = Vector2(1.9999999, 49.999996)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_n7yib")
+autoplay = "default"
 
 [node name="Label" type="Label" parent="." unique_id=568711836]
 offset_left = 300.0
@@ -537,7 +585,7 @@ script = ExtResource("5_vj1jn")
 scale = Vector2(2.5, 2.5)
 tile_set = SubResource("TileSet_ia8v3")
 format = 2
-layer_0/tile_data = PackedInt32Array(983043, 0, 0, 983044, 0, 0, 983045, 0, 0, 983046, 0, 0, 983047, 0, 0, 983048, 0, 0, 983049, 0, 0, 983050, 0, 0, 983051, 0, 0, 983052, 0, 0, 983053, 0, 0, 983054, 0, 0, 983055, 0, 0, 983056, 0, 0, 983057, 0, 0, 983058, 0, 0, 983059, 0, 0, 983060, 0, 0, 983061, 0, 0, 983062, 0, 0, 983063, 0, 0, 983064, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0, 11, 0, 0, 12, 0, 0, 13, 0, 0, 14, 0, 0, 15, 0, 0, 16, 0, 0, 17, 0, 0, 18, 0, 0, 19, 0, 0, 20, 0, 0, 21, 0, 0, 22, 0, 0, 23, 0, 0, 24, 0, 0, 917506, 65536, 6, 917505, 196608, 5, 917504, 196608, 7, 851968, 196608, 4, 786432, 589824, 6, 720896, 196608, 7, 655360, 196608, 6, 655361, 196608, 4, 655362, 65536, 7, 589826, 0, 0, 524290, 0, 0, 458754, 0, 0, 393218, 0, 0, 327682, 0, 0, 262146, 0, 0, 196610, 0, 0, 131074, 0, 0, 65538, 0, 0, 983042, 0, 7, 655386, 0, 7, 917530, 0, 6, 655387, 262144, 6, 917531, 262144, 7, 655388, 262144, 6, 720924, 262144, 7, 786460, 589824, 6, 851996, 262144, 6, 917532, 262144, 7, 26, 0, 0, 65562, 0, 0, 131098, 0, 0, 196634, 0, 0, 262170, 0, 0, 327706, 0, 0, 393242, 0, 0, 458778, 0, 0, 524314, 0, 0, 589850, 0, 0, 983066, 65536, 7, 983065, 0, 0, 25, 0, 0)
+layer_0/tile_data = PackedInt32Array(983043, 0, 0, 983044, 0, 0, 983045, 0, 0, 983046, 0, 0, 983047, 0, 0, 983048, 0, 0, 983049, 0, 0, 983050, 0, 0, 983051, 0, 0, 983052, 0, 0, 983053, 0, 0, 983054, 0, 0, 983055, 0, 0, 983056, 0, 0, 983057, 0, 0, 983058, 0, 0, 983059, 0, 0, 983060, 0, 0, 983061, 0, 0, 983062, 0, 0, 983063, 0, 0, 983064, 0, 0, 2, 0, 6, 3, 0, 0, 4, 458752, 5, 5, 524288, 5, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0, 11, 0, 0, 12, 0, 0, 13, 0, 0, 14, 0, 0, 15, 0, 0, 16, 0, 0, 17, 0, 0, 18, 0, 0, 19, 0, 0, 20, 0, 0, 21, 0, 0, 22, 0, 0, 23, 327680, 7, 24, 393216, 7, 917506, 65536, 6, 917505, 196608, 5, 917504, 196608, 7, 851968, 196608, 4, 786432, 589824, 6, 720896, 196608, 7, 655360, 196608, 6, 655361, 196608, 4, 655362, 65536, 7, 589826, 0, 0, 524290, 0, 0, 458754, 0, 0, 393218, 0, 0, 327682, 0, 0, 131074, 0, 0, 65538, 0, 0, 983042, 0, 7, 655386, 0, 7, 917530, 0, 6, 655387, 262144, 6, 917531, 262144, 7, 655388, 262144, 6, 720924, 262144, 7, 786460, 589824, 6, 851996, 262144, 6, 917532, 262144, 7, 26, 65536, 6, 65562, 0, 0, 131098, 0, 0, 196634, 0, 0, 262170, 0, 0, 327706, 0, 0, 393242, 0, 0, 458778, 0, 0, 524314, 0, 0, 589850, 0, 0, 983066, 65536, 7, 983065, 0, 0, 25, 0, 0, 65539, 196608, 6, 65540, 0, 0, 65550, 65536, 10, 65549, 65536, 1342177290, 65560, 0, 0, 65555, 327680, 10, 131091, 327680, 10, 196627, 327680, 10, 65554, 327680, 10, 65556, 327680, 10, 131075, 196608, 7, 196611, 65536, 7, 131076, 65536, 7, 65541, 65536, 7, 196610, 0, 0, 262146, 0, 0, 65561, 262144, 6, 131097, 262144, 7, 65559, 0, 7, 131096, 0, 7, 196633, 0, 7, 65543, 0, 10, 65544, 65536, 10, 65546, 131072, 10, 65547, 131072, 10, 65545, 327680, 11, 131081, 327680, 11, 196617, 327680, 11, 262153, 327680, 12, 327689, 327680, 13, 524311, 262144, 12, 524310, 196608, 12, 589846, 196608, 13, 589847, 262144, 13, 524292, 196608, 12, 589829, 262144, 13, 524293, 262144, 12, 589828, 196608, 13, 393229, 65536, 11, 393230, 65536, 11, 393231, 65536, 11, 327695, 65536, 11, 327694, 65536, 11, 327693, 65536, 11, 196631, 65536, 1342177290, 196632, 131072, 1610612746, 131095, 65536, 1610612746, 65558, 0, 1342177290, 131094, 65536, 1342177290, 65557, 262144, 10)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1228586469]
 position = Vector2(576, 324)
@@ -545,9 +593,11 @@ offset = Vector2(4, 0)
 zoom = Vector2(0.98, 0.98)
 
 [node name="Node2D" parent="." unique_id=704991259 instance=ExtResource("8_g7o51")]
+z_index = 1
 position = Vector2(535, 371)
 
 [node name="Node2D2" parent="." unique_id=1583575581 instance=ExtResource("8_g7o51")]
+z_index = 1
 position = Vector2(617, 371)
 scale = Vector2(-1, 1)
 
