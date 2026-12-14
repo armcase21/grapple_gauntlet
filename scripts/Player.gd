@@ -176,7 +176,7 @@ func _apply_dash_impacts() -> void:
 			continue
 			
 		# DEBUG: shows which objects are being hit
-		print("DASH HIT: ", target.name, " | Impulse: ", impulse)
+		#print("DASH HIT: ", target.name, " | Impulse: ", impulse)
 		
 		dash_velocity -= impulse / player_mass
 		velocity = dash_velocity
@@ -355,5 +355,8 @@ func show_grapple_indicator() -> void:
 	grapple_indicator.play("pop")
 
 	await grapple_indicator.animation_finished
+
+	while grapple.mode == Grapple.Mode.SWING:
+		await get_tree().process_frame
 
 	grapple_indicator.visible = false

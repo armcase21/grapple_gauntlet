@@ -9,6 +9,42 @@
 [ext_resource type="AudioStream" uid="uid://lp1gcx0ee7yj" path="res://assets/sounds/gamemode1.wav" id="7_j3jml"]
 [ext_resource type="PackedScene" uid="uid://bhw035e6756i4" path="res://scenes/match_end_menu.tscn" id="8_qrlhp"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrlhp"]
+atlas = ExtResource("4_frtpv")
+region = Rect2(208, 83, 16, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gt4u7"]
+atlas = ExtResource("4_frtpv")
+region = Rect2(224, 83, 16, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqq58"]
+atlas = ExtResource("4_frtpv")
+region = Rect2(240, 83, 16, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tafj2"]
+atlas = ExtResource("4_frtpv")
+region = Rect2(256, 83, 16, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ia8v3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrlhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gt4u7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqq58")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tafj2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yd8du"]
 texture = ExtResource("4_frtpv")
 0:0/0 = 0
@@ -464,21 +500,42 @@ script = ExtResource("1_kq0sa")
 [node name="Arena" type="Node2D" parent="." unique_id=140600237]
 
 [node name="PauseMenu" parent="." unique_id=1757786047 instance=ExtResource("3_yd8du")]
-visible = false
 
 [node name="Player" parent="." unique_id=582828086 instance=ExtResource("3_kq0sa")]
-position = Vector2(-376, 88)
+position = Vector2(-382, 97)
 
 [node name="Dummy" parent="." unique_id=1190097581 instance=ExtResource("3_kq0sa")]
 position = Vector2(366, 85)
 
+[node name="CollisionShape2D" parent="Dummy/OverheadDectector" parent_id_path=PackedInt32Array(1190097581, 178657074) index="0" unique_id=1205822742]
+position = Vector2(19, 36)
+
+[node name="CollisionShape2D" parent="Dummy" index="1" unique_id=1665720024]
+position = Vector2(19, 68)
+
 [node name="PlayerInput" parent="Dummy" index="2" unique_id=1063636739]
+position = Vector2(16, 11)
 enabled = false
+
+[node name="Grapple" parent="Dummy" index="4" unique_id=1264324020]
+position = Vector2(16, 11)
+
+[node name="AnimatedSprite2D" parent="Dummy" index="5" unique_id=1933014395]
+visible = false
+position = Vector2(14.999998, 65)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Dummy" unique_id=1315329835]
+position = Vector2(17.999998, 63.999992)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_ia8v3")
+autoplay = "default"
+frame_progress = 0.32677168
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1730051277]
 scale = Vector2(2.5, 2.5)
 tile_set = SubResource("TileSet_n7yib")
 format = 2
+layer_0/tile_data = PackedInt32Array(-196621, 196608, 12, -131085, 196608, 13, -196618, 196608, 12, -131082, 196608, 13, -196615, 196608, 12, -131079, 196608, 13, -196612, 196608, 12, -131076, 196608, 13, -196609, 196608, 12, -131073, 196608, 13, -262142, 196608, 12, -196606, 196608, 13, -262139, 196608, 12, -196603, 196608, 13, -262136, 196608, 12, -196600, 196608, 13, -262133, 196608, 12, -196597, 196608, 13, -196620, 262144, 12, -131084, 262144, 13, -196617, 262144, 12, -131081, 262144, 13, -196614, 262144, 12, -131078, 262144, 13, -196611, 262144, 12, -131075, 262144, 13, -262144, 262144, 12, -196608, 262144, 13, -262141, 262144, 12, -196605, 262144, 13, -262138, 262144, 12, -196602, 262144, 13, -262135, 262144, 12, -196599, 262144, 13, -262132, 262144, 12, -196596, 262144, 13, -13, 196608, 12, 65523, 196608, 13, -12, 262144, 12, 65524, 262144, 13, -10, 196608, 12, 65526, 196608, 13, -9, 262144, 12, 65527, 262144, 13, -7, 196608, 12, 65529, 196608, 13, -6, 262144, 12, 65530, 262144, 13, -4, 196608, 12, 65532, 196608, 13, -3, 262144, 12, 65533, 262144, 13, -1, 196608, 12, 65535, 196608, 13, -65536, 262144, 12, 0, 262144, 13, -65534, 196608, 12, 2, 196608, 13, -65533, 262144, 12, 3, 262144, 13, -65531, 196608, 12, 5, 196608, 13, -65530, 262144, 12, 6, 262144, 13, -65528, 196608, 12, 8, 196608, 13, -65527, 262144, 12, 9, 262144, 13, -65525, 196608, 12, 11, 196608, 13, -65524, 262144, 12, 12, 262144, 13, -393229, 196608, 12, -327693, 196608, 13, -393228, 262144, 12, -327692, 262144, 13, -393226, 196608, 12, -327690, 196608, 13, -393225, 262144, 12, -327689, 262144, 13, -393223, 196608, 12, -327687, 196608, 13, -393222, 262144, 12, -327686, 262144, 13, -393220, 196608, 12, -327684, 196608, 13, -393219, 262144, 12, -327683, 262144, 13, -393217, 196608, 12, -327681, 196608, 13, -458752, 262144, 12, -393216, 262144, 13, -458750, 196608, 12, -393214, 196608, 13, -458749, 262144, 12, -393213, 262144, 13, -458747, 196608, 12, -393211, 196608, 13, -458746, 262144, 12, -393210, 262144, 13, -458744, 196608, 12, -393208, 196608, 13, -458743, 262144, 12, -393207, 262144, 13, -458741, 196608, 12, -393205, 196608, 13, -458740, 262144, 12, -393204, 262144, 13, 196595, 196608, 12, 262131, 196608, 13, 196596, 262144, 12, 262132, 262144, 13, 196598, 196608, 12, 262134, 196608, 13, 196599, 262144, 12, 262135, 262144, 13, 196601, 196608, 12, 262137, 196608, 13, 196602, 262144, 12, 262138, 262144, 13, 196604, 196608, 12, 262140, 196608, 13, 196605, 262144, 12, 262141, 262144, 13, 196607, 196608, 12, 262143, 196608, 13, 131072, 262144, 12, 196608, 262144, 13, 131074, 196608, 12, 196610, 196608, 13, 131075, 262144, 12, 196611, 262144, 13, 131077, 196608, 12, 196613, 196608, 13, 131078, 262144, 12, 196614, 262144, 13, 131080, 196608, 12, 196616, 196608, 13, 131081, 262144, 12, 196617, 262144, 13, 131083, 196608, 12, 196619, 196608, 13, 131084, 262144, 12, 196620, 262144, 13, 393203, 196608, 12, 458739, 196608, 13, 393204, 262144, 12, 458740, 262144, 13, 393206, 196608, 12, 458742, 196608, 13, 393207, 262144, 12, 458743, 262144, 13, 393209, 196608, 12, 458745, 196608, 13, 393210, 262144, 12, 458746, 262144, 13, 393212, 196608, 12, 458748, 196608, 13, 393213, 262144, 12, 458749, 262144, 13, 393215, 196608, 12, 458751, 196608, 13, 327680, 262144, 12, 393216, 262144, 13, 327682, 196608, 12, 393218, 196608, 13, 327683, 262144, 12, 393219, 262144, 13, 327685, 196608, 12, 393221, 196608, 13, 327686, 262144, 12, 393222, 262144, 13, 327688, 196608, 12, 393224, 196608, 13, 327689, 262144, 12, 393225, 262144, 13, 327691, 196608, 12, 393227, 196608, 13, 327692, 262144, 12, 393228, 262144, 13)
 
 [node name="platformRight" parent="." unique_id=974425656 instance=ExtResource("5_058ig")]
 position = Vector2(384, 192)

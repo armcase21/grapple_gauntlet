@@ -7,7 +7,7 @@
 bounce = 0.6
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qu4a1"]
-radius = 25.88
+radius = 28.42534
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ul5l2"]
 texture = ExtResource("2_ja1hk")
@@ -383,10 +383,11 @@ sources/0 = SubResource("TileSetAtlasSource_ul5l2")
 
 [node name="Ball" type="RigidBody2D" unique_id=198136832 groups=["ball"]]
 rotation = 0.3926991
+mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_d73vv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=197064818]
-position = Vector2(25.710114, -8.484694)
+position = Vector2(25.868626, -10.715137)
 rotation = 0.3926991
 shape = SubResource("CircleShape2D_qu4a1")
 
